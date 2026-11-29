@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Acompanhe seu atendimento — Pilar Capital</title>
+<meta name="author" content="Pilar Capital">
+<meta name="description" content="Acompanhe o andamento do seu atendimento na Pilar Capital.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: 'var(--background)',
+          foreground: 'var(--foreground)',
+          card: { DEFAULT: 'var(--card)', foreground: 'var(--card-foreground)' },
+          popover: { DEFAULT: 'var(--popover)', foreground: 'var(--popover-foreground)' },
+          primary: { DEFAULT: 'var(--primary)', foreground: 'var(--primary-foreground)' },
+          secondary: { DEFAULT: 'var(--secondary)', foreground: 'var(--secondary-foreground)' },
+          muted: { DEFAULT: 'var(--muted)', foreground: 'var(--muted-foreground)' },
+          accent: { DEFAULT: 'var(--accent)', foreground: 'var(--accent-foreground)' },
+          destructive: { DEFAULT: 'var(--destructive)', foreground: 'var(--destructive-foreground)' },
+          border: 'var(--border)',
+          input: 'var(--input)',
+          ring: 'var(--ring)',
+          deep: { DEFAULT: 'var(--deep)', foreground: 'var(--deep-foreground)' },
+          gold: 'var(--gold)',
+          'gold-soft': 'var(--gold-soft)',
+          cream: 'var(--cream)',
+        },
+        fontFamily: {
+          display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          body: ['Karla', 'system-ui', 'sans-serif'],
+        },
+        boxShadow: {
+          soft: '0 24px 60px -30px oklch(25% .045 152 / .45)',
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --radius: .25rem;
+    --background: oklch(97.2% .011 91);
+    --foreground: oklch(24% .03 150);
+    --card: oklch(98.5% .008 91);
+    --card-foreground: oklch(24% .03 150);
+    --popover: oklch(98.5% .008 91);
+    --popover-foreground: oklch(24% .03 150);
+    --primary: oklch(28% .048 152);
+    --primary-foreground: oklch(97.2% .011 91);
+    --secondary: oklch(94% .017 91);
+    --secondary-foreground: oklch(28% .048 152);
+    --muted: oklch(94% .017 91);
+    --muted-foreground: oklch(50% .02 140);
+    --accent: oklch(74% .108 82);
+    --accent-foreground: oklch(22% .04 152);
+    --destructive: oklch(55% .19 27);
+    --destructive-foreground: oklch(98% .005 91);
+    --border: oklch(88% .014 91);
+    --input: oklch(88% .014 91);
+    --ring: oklch(74% .108 82);
+    --deep: oklch(25% .045 152);
+    --deep-foreground: oklch(96% .012 91);
+    --gold: oklch(74% .108 82);
+    --gold-soft: oklch(85% .075 84);
+    --cream: oklch(97.2% .011 91);
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Karla", system-ui, sans-serif;
+    --shadow-soft: 0 24px 60px -30px oklch(25% .045 152/.45);
+    --gradient-deep: linear-gradient(140deg, oklch(22% .04 152), oklch(30% .05 155));
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Karla", var(--font-body), system-ui, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", var(--font-display), Georgia, serif !important;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+
+  .eyebrow {
+    font-family: "Karla", var(--font-body), system-ui, sans-serif !important;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+  }
+
+  .reveal {
+    opacity: 0;
+    animation: 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards reveal-in;
+    transform: translateY(24px);
+  }
+
+  @keyframes reveal-in {
+    to { opacity: 1; transform: none; }
+  }
+
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+
+  #mobile-nav { display: none; }
+  #mobile-nav.open { display: block; }
+
+/* Pilar Capital — Agendamento e acompanhamento.
+   Usa as variáveis de cor do index.html (--primary, --gold, --cream, --deep ...). */
+
+#acompanhe { --ag-gap: 1.5rem; }
+#acompanhe *, #acompanhe *::before, #acompanhe *::after { box-sizing: border-box; }
+
+/* ---------- Abas ---------- */
+.ag-tabs { display: flex; gap: 2rem; margin-top: 3rem; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.ag-tab {
+  appearance: none; background: none; border: 0; cursor: pointer; white-space: nowrap;
+  padding: .9rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent;
+  font: 600 .7rem/1 "Karla", system-ui, sans-serif; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--muted-foreground); transition: color .2s, border-color .2s;
+}
+.ag-tab:hover { color: var(--primary); }
+.ag-tab[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--gold); }
+.ag-panel { margin-top: 2.5rem; }
+.ag-panel[hidden] { display: none; }
+
+/* ---------- Cartão ---------- */
+.ag-card { background: var(--background); border: 1px solid var(--border); box-shadow: var(--shadow-soft); padding: 1.5rem; }
+@media (min-width: 640px) { .ag-card { padding: 2.5rem; } }
+.ag-card--flat { box-shadow: none; }
+.ag-card--deep { background: var(--deep); color: var(--deep-foreground); border-color: transparent; }
+.ag-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; line-height: 1.15; color: var(--primary); font-weight: 500; margin: 0; }
+.ag-card--deep .ag-title { color: var(--cream); }
+.ag-title:focus { outline: none; }
+.ag-sub { margin: .5rem 0 0; font-size: .9rem; line-height: 1.6; color: var(--muted-foreground); }
+.ag-eyebrow { font: 600 .66rem/1 "Karla", sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin: 0; }
+
+/* ---------- Indicador de etapas do formulário ---------- */
+.ag-stepper { display: flex; align-items: center; gap: .75rem; margin-bottom: 2.25rem; list-style: none; padding: 0; }
+.ag-stepper li { display: flex; align-items: center; gap: .6rem; font-size: .78rem; color: var(--muted-foreground); }
+.ag-stepper li + li::before { content: ""; width: 1.5rem; height: 1px; background: var(--border); margin-right: .15rem; }
+@media (min-width: 640px) { .ag-stepper li + li::before { width: 3rem; } }
+.ag-stepper .n {
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 999px;
+  border: 1px solid var(--border); font-size: .75rem; font-weight: 600; flex: none;
+}
+.ag-stepper .t { display: none; letter-spacing: .04em; }
+@media (min-width: 640px) { .ag-stepper .t { display: inline; } }
+.ag-stepper li[data-state="current"] { color: var(--primary); }
+.ag-stepper li[data-state="current"] .n { border-color: var(--gold); background: var(--gold); color: var(--accent-foreground); }
+.ag-stepper li[data-state="current"] .t { display: inline; font-weight: 600; }
+.ag-stepper li[data-state="done"] .n { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+
+/* ---------- Campos ---------- */
+.ag-grid { display: grid; gap: 1.5rem; }
+@media (min-width: 640px) { .ag-grid--2 { grid-template-columns: 1fr 1fr; } }
+.ag-field { min-width: 0; }
+.ag-label, .ag-legend { display: block; font: 600 .68rem/1.4 "Karla", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); padding: 0; margin-bottom: .25rem; }
+.ag-label i, .ag-legend i { font-style: normal; color: var(--gold); margin-left: .2rem; }
+.ag-opt { font-weight: 400; letter-spacing: .04em; text-transform: none; color: var(--muted-foreground); margin-left: .35rem; }
+.ag-help { font-size: .78rem; color: var(--muted-foreground); margin: 0 0 .6rem; }
+.ag-input, .ag-select, .ag-textarea {
+  width: 100%; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent;
+  padding: .7rem .25rem; font: 400 .95rem/1.4 "Karla", sans-serif; color: var(--foreground); outline: none; transition: border-color .2s;
+}
+.ag-input::placeholder, .ag-textarea::placeholder { color: var(--muted-foreground); opacity: .8; }
+.ag-input:focus, .ag-select:focus, .ag-textarea:focus { border-bottom-color: var(--gold); box-shadow: 0 1px 0 0 var(--gold); }
+.ag-textarea { min-height: 6.5rem; resize: vertical; border: 1px solid var(--border); padding: .75rem; margin-top: .35rem; }
+.ag-textarea:focus { box-shadow: 0 0 0 1px var(--gold); border-color: var(--gold); }
+.ag-select { appearance: none; padding-right: 1.5rem; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%), linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.ag-field[data-invalid="true"] .ag-input, .ag-field[data-invalid="true"] .ag-select { border-bottom-color: var(--destructive); }
+.ag-field[data-invalid="true"] .ag-textarea { border-color: var(--destructive); }
+.ag-error { min-height: 0; margin: .35rem 0 0; font-size: .78rem; color: var(--destructive); }
+.ag-error:empty { display: none; }
+fieldset.ag-field { border: 0; padding: 0; margin: 0; }
+
+/* Opções em "chips" (radio / checkbox) */
+.ag-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.ag-chip { position: relative; }
+.ag-chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ag-chip span {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .95rem; border: 1px solid var(--border);
+  font-size: .85rem; line-height: 1.2; color: var(--foreground); background: var(--background); transition: all .15s;
+}
+.ag-chip input:hover + span { border-color: var(--gold); }
+.ag-chip input:checked + span { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.ag-chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ag-field[data-invalid="true"] .ag-chip span { border-color: var(--destructive); }
+
+/* Cartões de serviço */
+.ag-services { display: grid; gap: .75rem; margin-top: .6rem; }
+@media (min-width: 640px) { .ag-services { grid-template-columns: 1fr 1fr; } }
+.ag-service { position: relative; }
+.ag-service input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ag-service > span { display: block; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--border); background: var(--background); transition: all .2s; }
+.ag-service b { display: block; font: 500 1.3rem/1.2 "Cormorant Garamond", Georgia, serif; color: var(--primary); }
+.ag-service small { display: block; margin-top: .3rem; font-size: .78rem; line-height: 1.45; color: var(--muted-foreground); }
+.ag-service input:hover + span { border-color: var(--gold); }
+.ag-service input:checked + span { background: var(--deep); border-color: var(--deep); box-shadow: inset 3px 0 0 var(--gold); }
+.ag-service input:checked + span b { color: var(--cream); }
+.ag-service input:checked + span small { color: color-mix(in oklab, var(--cream) 72%, transparent); }
+.ag-service input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ag-field[data-invalid="true"] .ag-service > span { border-color: var(--destructive); }
+
+.ag-section { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+.ag-section:first-of-type { margin-top: 1.5rem; }
+.ag-section > h4 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; color: var(--primary); margin: 0 0 1.25rem; font-weight: 600; }
+.ag-section .ag-grid { gap: 1.75rem; }
+
+/* Consentimento + honeypot */
+.ag-consent { display: flex; gap: .75rem; align-items: flex-start; font-size: .85rem; line-height: 1.55; color: var(--foreground); cursor: pointer; }
+.ag-consent input { margin-top: .25rem; width: 1.05rem; height: 1.05rem; accent-color: var(--primary); flex: none; }
+.ag-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Resumo */
+.ag-summary { display: grid; gap: .9rem; margin: 1.5rem 0; }
+.ag-summary dl { margin: 0; display: grid; gap: .15rem; padding-bottom: .9rem; border-bottom: 1px solid var(--border); }
+.ag-summary dt { font: 600 .64rem/1.4 "Karla", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-foreground); }
+.ag-summary dd { margin: 0; font-size: .92rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+
+/* ---------- Botões ---------- */
+.ag-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.25rem; }
+.ag-actions .grow { flex: 1; }
+.ag-btn {
+  appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
+  padding: 1rem 2rem; font: 600 .7rem/1 "Karla", sans-serif; letter-spacing: .28em; text-transform: uppercase;
+  background: var(--primary); color: var(--primary-foreground); transition: background .2s, opacity .2s; text-decoration: none;
+}
+.ag-btn:hover { background: var(--deep); }
+.ag-btn--gold { background: var(--gold); color: var(--accent-foreground); }
+.ag-btn--gold:hover { background: var(--gold-soft); }
+.ag-btn:disabled { opacity: .55; cursor: wait; }
+.ag-btn:focus-visible, .ag-link:focus-visible, .ag-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ag-link {
+  appearance: none; background: none; border: 0; border-bottom: 1px solid var(--gold); padding: 0 0 .3rem; cursor: pointer;
+  font: 600 .7rem/1 "Karla", sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--primary);
+}
+.ag-btn svg, .ag-link svg { width: .95rem; height: .95rem; flex: none; }
+@media (max-width: 479px) { .ag-actions .ag-btn { width: 100%; } .ag-actions { flex-direction: column-reverse; align-items: stretch; } .ag-actions .ag-link { align-self: center; } }
+
+/* ---------- Avisos ---------- */
+.ag-alert { padding: .9rem 1rem; font-size: .88rem; line-height: 1.5; border-left: 3px solid var(--gold); background: var(--secondary); color: var(--foreground); margin-top: 1.25rem; }
+.ag-alert--error { border-left-color: var(--destructive); }
+.ag-alert--ok { border-left-color: var(--primary); }
+.ag-alert[hidden] { display: none; }
+
+/* ---------- Confirmação ---------- */
+.ag-done { text-align: center; max-width: 36rem; margin: 0 auto; }
+.ag-seal { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin: 0 auto 1.25rem; border: 1px solid var(--gold); color: var(--gold); border-radius: 999px; }
+.ag-seal svg { width: 1.5rem; height: 1.5rem; }
+.ag-code {
+  margin: 1.75rem 0 .75rem; padding: 1.25rem 1rem; border: 1px dashed var(--gold); background: var(--secondary);
+  font: 600 clamp(1.5rem, 6vw, 2.4rem)/1 "Cormorant Garamond", Georgia, serif; letter-spacing: .12em; color: var(--primary); user-select: all; overflow-wrap: anywhere;
+}
+.ag-done .ag-actions { justify-content: center; }
+
+/* ---------- Acompanhamento ---------- */
+.ag-lookup { max-width: 34rem; }
+.ag-track { display: grid; gap: var(--ag-gap); }
+@media (min-width: 960px) { .ag-track { grid-template-columns: 1.05fr 1fr; align-items: start; } .ag-track .span-all { grid-column: 1 / -1; } }
+.ag-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
+.ag-head .code { font: 600 1.15rem/1 "Cormorant Garamond", serif; letter-spacing: .12em; color: var(--gold-soft); }
+.ag-head-meta { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 1.25rem; font-size: .82rem; color: color-mix(in oklab, var(--cream) 75%, transparent); }
+.ag-head-meta b { display: block; font: 600 .62rem/1.6 "Karla", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); }
+.ag-badge { display: inline-block; padding: .4rem .8rem; background: var(--gold); color: var(--accent-foreground); font: 700 .66rem/1 "Karla", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.ag-badge--muted { background: var(--secondary); color: var(--muted-foreground); }
+.ag-head .ag-link { color: var(--cream); }
+
+/* Linha do tempo */
+.ag-timeline { list-style: none; margin: 1.75rem 0 0; padding: 0; }
+.ag-step { position: relative; display: grid; grid-template-columns: 2rem 1fr; gap: 1rem; padding-bottom: 1.75rem; }
+.ag-step:last-child { padding-bottom: 0; }
+.ag-step::before { content: ""; position: absolute; left: calc(1rem - .5px); top: 2rem; bottom: 0; width: 1px; background: var(--border); }
+.ag-step:last-child::before { display: none; }
+.ag-step[data-state="done"]::before { background: var(--primary); }
+.ag-mark { position: relative; z-index: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); font: 600 .78rem/1 "Karla", sans-serif; }
+.ag-mark svg { width: 1rem; height: 1rem; }
+.ag-step[data-state="done"] .ag-mark { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.ag-step[data-state="current"] .ag-mark { border: 2px solid var(--gold); background: var(--cream); color: var(--primary); animation: ag-pulse 2.4s ease-out infinite; }
+@keyframes ag-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--gold) 55%, transparent); } 70%,100% { box-shadow: 0 0 0 .55rem transparent; } }
+.ag-step h4 { margin: .2rem 0 0; font: 500 1.25rem/1.2 "Cormorant Garamond", Georgia, serif; color: var(--muted-foreground); }
+.ag-step[data-state="done"] h4, .ag-step[data-state="current"] h4 { color: var(--primary); }
+.ag-step[data-state="current"] h4 { font-weight: 700; }
+.ag-step p { margin: .25rem 0 0; font-size: .83rem; line-height: 1.5; color: var(--muted-foreground); }
+.ag-step time { display: block; margin-top: .3rem; font-size: .72rem; letter-spacing: .04em; color: var(--gold); }
+.ag-step[data-state="upcoming"] p { display: none; }
+.ag-step[data-state="done"] p { display: none; }
+.ag-step[data-state="current"] p { display: block; }
+
+/* Reunião */
+.ag-meeting { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.ag-meeting-row { display: grid; grid-template-columns: 1.4rem 1fr; gap: .75rem; align-items: start; font-size: .92rem; line-height: 1.45; }
+.ag-meeting-row svg { width: 1.15rem; height: 1.15rem; color: var(--gold); margin-top: .1rem; }
+.ag-meeting-row small { display: block; font: 600 .62rem/1.5 "Karla", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-foreground); }
+.ag-meeting-row a { color: var(--primary); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ag-meeting-row .big { font: 500 1.35rem/1.25 "Cormorant Garamond", serif; color: var(--primary); text-transform: capitalize; }
+
+/* Histórico */
+.ag-history { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.ag-history li { position: relative; padding: 0 0 1.25rem 1.4rem; border-left: 1px solid var(--border); margin-left: .3rem; }
+.ag-history li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.ag-history li::before { content: ""; position: absolute; left: -.31rem; top: .35rem; width: .6rem; height: .6rem; border-radius: 999px; background: var(--gold); }
+.ag-history b { display: block; font: 600 .95rem/1.3 "Karla", sans-serif; color: var(--primary); }
+.ag-history time { display: block; font-size: .72rem; color: var(--muted-foreground); margin: .15rem 0 .35rem; }
+.ag-history p { margin: .25rem 0 0; font-size: .85rem; line-height: 1.55; color: var(--foreground); white-space: pre-line; overflow-wrap: anywhere; }
+.ag-foot-note { font-size: .75rem; color: var(--muted-foreground); text-align: center; margin-top: 1.5rem; }
+
+.ag-flash { animation: ag-flash 1.6s ease-out; }
+@keyframes ag-flash { from { box-shadow: 0 0 0 3px var(--gold); } to { box-shadow: var(--shadow-soft); } }
+
+.ag-spin { display: inline-block; width: .9rem; height: .9rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ag-rot .7s linear infinite; }
+@keyframes ag-rot { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-step[data-state="current"] .ag-mark, .ag-flash, .ag-spin { animation: none; }
+  .ag-btn, .ag-chip span, .ag-service > span { transition: none; }
+}
+
+.ag-wide { grid-column: 1 / -1; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+</style>
+</head>
+<body class="font-body">
+<div class="min-h-screen bg-background text-foreground">
+
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-background/90 backdrop-blur-md shadow-[0_1px_0_0_var(--border)]">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+    <a href="index.html#inicio" aria-label="Pilar Capital — início">
+      <span class="inline-flex items-center gap-3 text-primary">
+        <svg viewBox="0 0 48 56" fill="none" class="h-7 w-auto text-primary" aria-hidden="true">
+          <rect x="2" y="10" width="44" height="4" rx="1" fill="currentColor"></rect>
+          <path d="M24 2 4 10h40L24 2Z" fill="currentColor"></path>
+          <rect x="8" y="18" width="5" height="28" fill="currentColor"></rect>
+          <rect x="17" y="18" width="5" height="28" fill="currentColor"></rect>
+          <rect x="26" y="18" width="5" height="28" fill="currentColor"></rect>
+          <rect x="35" y="18" width="5" height="28" fill="currentColor"></rect>
+          <rect x="2" y="48" width="44" height="5" rx="1" fill="currentColor"></rect>
+        </svg>
+        <span class="leading-none">
+          <span class="block font-display text-lg tracking-[0.14em]">PILAR</span>
+          <span class="block text-[0.5rem] tracking-[0.42em] opacity-70">CAPITAL</span>
+        </span>
+      </span>
+    </a>
+    <ul class="hidden items-center gap-6 xl:gap-9 lg:flex">
+      <li><a href="index.html#inicio" class="eyebrow relative py-2 transition-colors text-muted-foreground hover:text-primary">Início</a></li>
+      <li><a href="index.html#quem-somos" class="eyebrow relative py-2 transition-colors text-muted-foreground hover:text-primary">Quem somos</a></li>
+      <li><a href="index.html#servicos" class="eyebrow relative py-2 transition-colors text-muted-foreground hover:text-primary">Serviços</a></li>
+      <li><a href="index.html#diferenciais" class="eyebrow relative py-2 transition-colors text-muted-foreground hover:text-primary">Diferenciais</a></li>
+      <li><a href="acompanhe.html" aria-current="page" class="eyebrow relative py-2 transition-colors text-primary">Acompanhe</a></li>
+      <li><a href="index.html#contato" class="eyebrow relative py-2 transition-colors text-muted-foreground hover:text-primary">Contato</a></li>
+    </ul>
+    <button type="button" id="mobile-nav-toggle" class="text-primary lg:hidden" aria-label="Abrir menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+    </button>
+  </nav>
+  <div id="mobile-nav" class="lg:hidden border-t border-border bg-background px-6 py-4">
+    <ul class="flex flex-col gap-4">
+      <li><a href="index.html#inicio" class="eyebrow text-muted-foreground hover:text-primary">Início</a></li>
+      <li><a href="index.html#quem-somos" class="eyebrow text-muted-foreground hover:text-primary">Quem somos</a></li>
+      <li><a href="index.html#servicos" class="eyebrow text-muted-foreground hover:text-primary">Serviços</a></li>
+      <li><a href="index.html#diferenciais" class="eyebrow text-muted-foreground hover:text-primary">Diferenciais</a></li>
+      <li><a href="acompanhe.html" aria-current="page" class="eyebrow text-primary">Acompanhe</a></li>
+      <li><a href="index.html#contato" class="eyebrow text-muted-foreground hover:text-primary">Contato</a></li>
+    </ul>
+  </div>
+</header>
+
+<section id="acompanhe" class="min-h-[70vh] pb-24 pt-36 lg:pb-32 lg:pt-44">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-gold">Acompanhamento</p>
+      <h2 class="mt-5 font-display text-4xl text-primary md:text-5xl">Acompanhe seu atendimento.</h2>
+      <p class="mt-6 max-w-lg leading-relaxed text-muted-foreground">Depois de solicitar o atendimento, você recebe um código. Com ele e o seu WhatsApp, vê em que etapa está, a data da reunião e as mensagens da nossa equipe.</p>
+    </div>
+
+    <div class="ag-panel">
+      <div class="ag-card ag-lookup">
+        <form id="demo-lookup" novalidate>
+          <h3 class="ag-title">Consultar atendimento</h3>
+          <p class="ag-sub">Digite o código que você recebeu ao enviar a solicitação e o número de WhatsApp informado.</p>
+          <div class="ag-grid" style="margin-top:1.75rem">
+            <div class="ag-field"><label class="ag-label" for="demo-code">Código da solicitação</label><input class="ag-input" id="demo-code" value="PC-7K4M9-X2QRT" autocomplete="off"></div>
+            <div class="ag-field"><label class="ag-label" for="demo-whatsapp">WhatsApp</label><input class="ag-input" id="demo-whatsapp" type="tel" inputmode="tel" placeholder="(00) 00000-0000" value="(12) 99999-9999" autocomplete="off"></div>
+          </div>
+          <div class="ag-actions"><span></span><button class="ag-btn" type="submit">Consultar</button></div>
+        </form>
+      </div>
+
+      <div class="ag-alert" style="margin-top:2rem"><strong>Exemplo ilustrativo.</strong> Os dados abaixo são fictícios. Use os botões para ver como o cliente enxerga cada etapa.</div>
+
+      <fieldset class="ag-field" style="margin:1.25rem 0 2rem">
+        <legend class="ag-legend">Visualizar etapa</legend>
+        <div class="ag-chips" id="demo-chips"></div>
+      </fieldset>
+
+      <div id="demo-result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-deep text-deep-foreground">
+  <div class="mx-auto max-w-7xl px-6 py-20 text-center lg:px-10 lg:py-24">
+    <div class="flex justify-center">
+      <span class="inline-flex items-center gap-3 text-cream">
+        <svg viewBox="0 0 48 56" fill="none" class="h-20 w-auto text-cream" aria-hidden="true">
+          <rect x="2" y="10" width="44" height="4" rx="1" fill="currentColor"></rect>
+          <path d="M24 2 4 10h40L24 2Z" fill="currentColor"></path>
+          <rect x="8" y="18" width="5" height="28" fill="currentColor"></rect>
+          <rect x="17" y="18" width="5" height="28" fill="currentColor"></rect>
+          <rect x="26" y="18" width="5" height="28" fill="currentColor"></rect>
+          <rect x="35" y="18" width="5" height="28" fill="currentColor"></rect>
+          <rect x="2" y="48" width="44" height="5" rx="1" fill="currentColor"></rect>
+        </svg>
+        <span class="leading-none">
+          <span class="block font-display text-6xl md:text-7xl tracking-[0.14em]">PILAR</span>
+          <span class="block text-sm tracking-[0.42em] opacity-70">CAPITAL</span>
+        </span>
+      </span>
+    </div>
+    <p class="mx-auto mt-8 max-w-xl text-cream/70">Estratégia, gestão e resultados que sustentam o futuro da sua empresa.
+      <br>
+      <br>
+      Rayane Aparecida 
+    </br>
+
+      <br>
+      Luiz Miguel
+      </br> 
+      <br>
+      Maria Eduarda 
+      </br> 
+      <br>
+      João Henrique 
+      </br> 
+      <br>
+      Laura Nicoly
+      </br> 
+    </p>
+    <a href="index.html#contato" class="eyebrow mt-10 inline-flex items-center gap-3 bg-gold px-8 py-4 text-accent-foreground transition-colors hover:bg-gold-soft">
+      Vamos construir juntos
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+    </a>
+    <div class="mt-16 flex flex-col items-center justify-between gap-4 border-t border-cream/15 pt-8 text-xs text-cream/60 sm:flex-row">
+      <span>© 2026 Pilar Capital · Empresa Júnior — UnB</span>
+      <span>Guaratinguetá, SP · contato@pilarcapital.com.br</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+  const toggle = document.getElementById('mobile-nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  toggle.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+</script>
+<script>
+(function () {
+  var STEPS = [
+    { label: 'Solicitação recebida', desc: 'Recebemos o seu pedido e o questionário de necessidades.', at: '24/11/2026 às 09:12', msg: 'Recebemos sua solicitação e o questionário de necessidades.' },
+    { label: 'Em análise', desc: 'Nossa equipe está analisando as informações enviadas.', at: '24/11/2026 às 15:40', msg: 'Estamos analisando as informações que você enviou.' },
+    { label: 'Aguardando contato', desc: 'Em breve entraremos em contato pelo canal escolhido.', at: '25/11/2026 às 10:05', msg: 'Nossa equipe entrará em contato pelo WhatsApp em breve.' },
+    { label: 'Agendamento confirmado', desc: 'Sua reunião está marcada. Veja data e local ao lado.', at: '26/11/2026 às 11:20', msg: 'Reunião marcada! Qualquer imprevisto, é só avisar por aqui.', meeting: true },
+    { label: 'Atendimento em andamento', desc: 'Estamos trabalhando junto com você.', at: '10/12/2026 às 14:30', msg: 'Reunião realizada. Iniciamos o diagnóstico da sua empresa.' },
+    { label: 'Atendimento concluído', desc: 'Atendimento finalizado. Obrigado pela confiança!', at: '18/12/2026 às 17:00', msg: 'Entrega final realizada. Foi um prazer atender você!' }
+  ];
+  var current = 3;
+
+  var ICON = {
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    video: '<path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.94a.5.5 0 0 0-.78-.42L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+    pin: '<path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'
+  };
+  function icon(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
+
+  // chips
+  var chips = document.getElementById('demo-chips');
+  STEPS.forEach(function (s, i) {
+    var l = document.createElement('label'); l.className = 'ag-chip';
+    var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'demo-step'; inp.checked = i === current;
+    inp.addEventListener('change', function () { current = i; render(); });
+    var sp = document.createElement('span'); sp.textContent = (i + 1) + '. ' + s.label;
+    l.appendChild(inp); l.appendChild(sp); chips.appendChild(l);
+  });
+
+  function render(flash) {
+    var s = STEPS[current], done = current === 5;
+    var showMeeting = current >= 3;
+    var steps = STEPS.map(function (st, i) {
+      var state = done || i < current ? 'done' : i === current ? 'current' : 'upcoming';
+      var reached = i <= current;
+      return '<li class="ag-step" data-state="' + state + '"><span class="ag-mark">' + (state === 'done' ? icon('check') : (i + 1)) + '</span><div><h4>' + st.label + '</h4><p>' + st.desc + '</p>' + (reached ? '<time>' + st.at + '</time>' : '') + '</div></li>';
+    }).join('');
+    var hist = STEPS.slice(0, current + 1).reverse().map(function (st) {
+      return '<li><b>' + st.label + '</b><time>' + st.at + '</time>' + (st.meeting ? '<p>Reunião em 10/12/2026 às 14:30 · Online (videochamada)</p>' : '') + '<p>' + st.msg + '</p></li>';
+    }).join('');
+    var meeting = showMeeting ? '<div class="ag-card ag-card--flat"><p class="ag-eyebrow">Reunião confirmada</p><div class="ag-meeting">' +
+      '<div class="ag-meeting-row">' + icon('calendar') + '<div><small>Data</small><span class="big">quinta-feira, 10 de dezembro de 2026</span></div></div>' +
+      '<div class="ag-meeting-row">' + icon('clock') + '<div><small>Horário (Brasília)</small><span class="big">14:30</span></div></div>' +
+      '<div class="ag-meeting-row">' + icon('video') + '<div><small>Formato</small>Online (videochamada)</div></div>' +
+      '<div class="ag-meeting-row">' + icon('pin') + '<div><small>Link da reunião</small><a href="#acompanhe" onclick="return false">https://meet.google.com/exemplo-pilar</a></div></div>' +
+      '</div></div>' : '';
+
+    document.getElementById('demo-result').innerHTML =
+      '<div class="ag-track">' +
+      '<div class="ag-card ag-card--deep span-all' + (flash ? ' ag-flash' : '') + '"><div class="ag-head"><div><p class="ag-eyebrow">Acompanhe seu atendimento</p><h3 class="ag-title" style="margin-top:.75rem">Olá, Cliente</h3><p class="code" style="margin-top:.6rem">PC-7K4M9-X2QRT</p></div><span class="ag-badge">' + s.label + '</span></div>' +
+      '<div class="ag-head-meta"><div><b>Serviço</b>Consultoria Empresarial</div><div><b>Solicitado em</b>24/11/2026</div><div><b>Última atualização</b>' + s.at + '</div></div></div>' +
+      '<div class="ag-card ag-card--flat"><h3 class="ag-title">Linha do tempo</h3><ol class="ag-timeline">' + steps + '</ol></div>' +
+      '<div style="display:grid;gap:var(--ag-gap)">' + meeting +
+      '<div class="ag-card ag-card--flat"><h3 class="ag-title">Histórico de atualizações</h3><ul class="ag-history">' + hist + '</ul></div></div>' +
+      '<p class="ag-foot-note span-all">Esta página é atualizada automaticamente quando a equipe muda a etapa.</p></div>';
+  }
+  render();
+  document.getElementById('demo-lookup').addEventListener('submit', function (e) { e.preventDefault(); render(true); });
+})();
+</script>
+
+</body>
+</html>
